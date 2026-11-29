@@ -10,6 +10,13 @@ import retrofit2.http.Body;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
 
+import com.example.ev_station.model.request.BookingCancellationRequest;
+import com.example.ev_station.model.response.BookingHistoryResponse;
+
+import java.util.List;
+
+import retrofit2.http.GET;
+
 /**
  * Defines REST API endpoints for booking operations.
  */
@@ -40,4 +47,29 @@ public interface BookingApi {
             @Path("bookingId") Long bookingId,
             @Body PaymentRequest request
     );
+
+    /**
+     * Retrieves bookings belonging to the authenticated user.
+     */
+    @GET("api/bookings/my")
+    Call<List<BookingHistoryResponse>> getMyBookings();
+
+    /**
+     * Retrieves details of a specific booking.
+     */
+    @GET("api/bookings/{bookingId}")
+    Call<BookingHistoryResponse> getBookingById(
+            @Path("bookingId") Long bookingId
+    );
+
+    /**
+     * Cancels an existing booking and returns
+     * the updated booking and refund information.
+     */
+    @POST("api/bookings/{bookingId}/cancel")
+    Call<BookingResponse> cancelBooking(
+            @Path("bookingId") Long bookingId,
+            @Body BookingCancellationRequest request
+    );
+
 }

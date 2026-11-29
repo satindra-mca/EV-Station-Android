@@ -43,6 +43,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -74,4 +75,7 @@ dependencies {
 
     // Fused Location Provider for foreground location
     implementation(libs.google.location)
+
+    // Java time API compatibility for older Android versions
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

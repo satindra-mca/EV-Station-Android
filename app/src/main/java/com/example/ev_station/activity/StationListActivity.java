@@ -31,6 +31,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import com.example.ev_station.utils.BottomNavigationHelper;
+
 /**
  * Displays charging stations retrieved from the backend.
  *
@@ -56,6 +58,8 @@ public class StationListActivity extends AppCompatActivity {
     private StationRepository stationRepository;
     private SessionManager sessionManager;
 
+    private BottomNavigationHelper bottomNavigationHelper;
+
     private Call<List<ChargingStationResponse>> stationCall;
 
     private final ExecutorService sessionExecutor =
@@ -76,6 +80,18 @@ public class StationListActivity extends AppCompatActivity {
         stationRepository = new StationRepository(this);
 
         initializeViews();
+
+        bottomNavigationHelper = new BottomNavigationHelper(
+                this,
+                BottomNavigationHelper.Tab.STATIONS
+        );
+
+        setupRecyclerView();
+
+        setupListeners();
+
+        showLoading();
+
         setupRecyclerView();
         setupListeners();
 
@@ -87,10 +103,20 @@ public class StationListActivity extends AppCompatActivity {
 
         super.onResume();
 
+        bottomNavigationHelper.onResume();
+
         if (!requestInProgress && !navigatingToLogin) {
 
             validateSession(!stationsLoaded);
         }
+    }
+
+    @Override
+    protected void onPause() {
+
+        bottomNavigationHelper.setNavigationEnabled(false);
+
+        super.onPause();
     }
 
     /**
@@ -208,8 +234,14 @@ public class StationListActivity extends AppCompatActivity {
 
         requestInProgress = true;
 
+        bottomNavigationHelper.setNavigationEnabled(false);
+
+        // Enable navigation after successful USER session validation.
+        bottomNavigationHelper.setNavigationEnabled(true);
+
         if (loadStations) {
-            showLoading();
+
+            fetchStations();
         }
 
         sessionExecutor.execute(() -> {
@@ -409,6 +441,8 @@ public class StationListActivity extends AppCompatActivity {
      */
     private void handleUnauthorized() {
 
+        bottomNavigationHelper.setNavigationEnabled(false);
+
         requestInProgress = true;
 
         sessionExecutor.execute(() -> {
@@ -441,6 +475,8 @@ public class StationListActivity extends AppCompatActivity {
                     );
 
                 } else {
+
+                    bottomNavigationHelper.setNavigationEnabled(true);
 
                     // Preserve a potentially newer valid session.
                     showMessage(
@@ -572,6 +608,7 @@ public class StationListActivity extends AppCompatActivity {
         }
 
         navigatingToLogin = true;
+        bottomNavigationHelper.setNavigationEnabled(false);
 
         cancelStationRequest();
 

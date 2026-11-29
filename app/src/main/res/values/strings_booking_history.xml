@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Booking history details -->
+    <string name="history_detail_title">Booking Details</string>
+    <string name="history_detail_station">Charging Station</string>
+    <string name="history_detail_schedule">Booking Schedule</string>
+    <string name="history_detail_payment">Payment Summary</string>
+
+    <!-- Booking information -->
+    <string name="history_detail_charger">Charger: %1$s</string>
+    <string name="history_detail_connector">Connector #%1$d</string>
+    <string name="history_detail_start">Start time: %1$s</string>
+    <string name="history_detail_end">End time: %1$s</string>
+    <string name="history_detail_status">Booking status: %1$s</string>
+    <string name="history_detail_payment_status">Payment status: %1$s</string>
+
+    <!-- Payment information -->
+    <string name="history_detail_estimated">Estimated amount: %1$s</string>
+    <string name="history_detail_advance">Advance amount: %1$s</string>
+    <string name="history_detail_final">Final amount: %1$s</string>
+    <string name="history_detail_charge">Cancellation charge: %1$s</string>
+    <string name="history_detail_refund">Refund amount: %1$s</string>
+    <string name="history_detail_simulation">Simulated payment and refund</string>
+
+    <!-- Booking timestamps -->
+    <string name="history_detail_created">Booked on: %1$s</string>
+    <string name="history_detail_cancelled">Cancelled on: %1$s</string>
+
+    <!-- Screen states -->
+    <string name="history_detail_loading">Loading booking details...</string>
+    <string name="history_detail_error">Unable to load booking details.</string>
+    <string name="history_detail_not_found">Booking not found.</string>
+    <string name="history_detail_invalid_id">Invalid booking ID.</string>
+    <string name="history_detail_invalid_response">Invalid booking details received.</string>
+
+    <!-- Cancellation action -->
+    <string name="history_detail_cancel_action">Cancel Booking</string>
+    <string name="history_detail_date">Booking Date: %1$s</string>
+
+    <!-- Booking cancellation -->
+    <string name="history_cancel_title">Cancel Booking?</string>
+    <string name="history_cancel_message">Your charging slot will be released. Any applicable cancellation charge and simulated refund will be calculated by the server.</string>
+    <string name="history_cancel_confirm">Confirm Cancellation</string>
+    <string name="history_cancel_keep">Keep Booking</string>
+    <string name="history_cancel_processing">Cancelling booking...</string>
+    <string name="history_cancel_success">Booking cancelled successfully.</string>
+    <string name="history_cancel_failed">Unable to cancel booking. Please refresh the booking details.</string>
+    <string name="history_cancel_uncertain">Cancellation result could not be verified. Please check the latest booking status.</string>
+    <string name="history_cancel_result_title">Booking Cancelled</string>
+    <string name="history_cancel_result_message">Cancellation charge: %1$s\nSimulated refund: %2$s</string>
+
+</resources>

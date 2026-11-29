@@ -72,6 +72,16 @@
             android:name=".activity.BookingConfirmationActivity"
             android:exported="false" />
 
+        <!-- My Bookings Activity -->
+        <activity
+            android:name=".activity.MyBookingsActivity"
+            android:exported="false" />
+
+        <!-- Booking Details Activity -->
+        <activity
+            android:name=".activity.BookingDetailsActivity"
+            android:exported="false" />
+
         <!-- Google Maps Activity -->
         <activity
             android:name=".activity.MapActivity"

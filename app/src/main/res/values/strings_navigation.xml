@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Common bottom navigation labels -->
+    <string name="bottom_nav_home">Home</string>
+    <string name="bottom_nav_stations">Stations</string>
+    <string name="bottom_nav_bookings">Bookings</string>
+    <string name="bottom_nav_wallet">Wallet</string>
+    <string name="bottom_nav_profile">Profile</string>
+
+</resources>

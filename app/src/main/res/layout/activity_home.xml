@@ -175,19 +175,25 @@
 
                 <!-- Bookings -->
                 <LinearLayout
+                    android:id="@+id/layoutMyBookings"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:enabled="false">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:gravity="center"
-                        android:text="📅"
-                        android:textSize="23sp"
-                        android:background="@drawable/circle_blue" />
+                        android:background="@drawable/circle_blue"
+                        android:src="@drawable/ic_my_bookings"
+                        android:padding="11dp"
+                        android:scaleType="fitCenter"
+                        android:importantForAccessibility="no" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -352,62 +358,10 @@
 
     </ScrollView>
 
-
-    <!-- Bottom Navigation -->
-    <LinearLayout
+    <!-- Common bottom navigation -->
+    <include
+        layout="@layout/layout_bottom_navigation"
         android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:orientation="horizontal"
-        android:background="@android:color/white"
-        android:elevation="8dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="⌂\nHome"
-            android:textColor="#149447"
-            android:textSize="12sp" />
-
-        <TextView
-            android:id="@+id/navStations"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:enabled="false"
-            android:text="@string/nav_stations_with_icon"
-            android:textColor="@color/ev_text_primary"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="▣\nBookings"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="▱\nWallet"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="♙\nProfile"
-            android:textSize="12sp" />
-
-    </LinearLayout>
+        android:layout_height="65dp" />
 
 </LinearLayout>

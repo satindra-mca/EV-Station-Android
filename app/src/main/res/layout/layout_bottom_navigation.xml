@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutBottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="65dp"
+    android:orientation="horizontal"
+    android:background="@color/white"
+    android:elevation="8dp">
+
+    <!-- Home -->
+    <TextView
+        android:id="@+id/navHome"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:drawableTop="@drawable/ic_nav_home"
+        android:drawableTint="@color/ev_text_secondary"
+        android:drawablePadding="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:enabled="false"
+        android:text="@string/bottom_nav_home"
+        android:textColor="@color/ev_text_primary"
+        android:textSize="12sp" />
+
+    <!-- Stations -->
+    <TextView
+        android:id="@+id/navStations"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:drawableTop="@drawable/ic_nav_stations"
+        android:drawableTint="@color/ev_text_secondary"
+        android:drawablePadding="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:enabled="false"
+        android:text="@string/bottom_nav_stations"
+        android:textColor="@color/ev_text_primary"
+        android:textSize="12sp" />
+
+    <!-- Bookings -->
+    <TextView
+        android:id="@+id/navBookings"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:drawableTop="@drawable/ic_my_bookings"
+        android:drawableTint="@color/ev_text_secondary"
+        android:drawablePadding="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:enabled="false"
+        android:text="@string/bottom_nav_bookings"
+        android:textColor="@color/ev_text_primary"
+        android:textSize="12sp" />
+
+    <!-- Wallet -->
+    <TextView
+        android:id="@+id/navWallet"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:drawableTop="@drawable/ic_nav_wallet"
+        android:drawableTint="@color/ev_text_secondary"
+        android:drawablePadding="4dp"
+        android:enabled="false"
+        android:text="@string/bottom_nav_wallet"
+        android:textColor="@color/ev_text_primary"
+        android:textSize="12sp" />
+
+    <!-- Profile -->
+    <TextView
+        android:id="@+id/navProfile"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:drawableTop="@drawable/ic_nav_profile"
+        android:drawableTint="@color/ev_text_secondary"
+        android:drawablePadding="4dp"
+        android:enabled="false"
+        android:text="@string/bottom_nav_profile"
+        android:textColor="@color/ev_text_primary"
+        android:textSize="12sp" />
+
+</LinearLayout>

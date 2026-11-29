@@ -20,6 +20,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.example.ev_station.utils.BottomNavigationHelper;
+
 /**
  * Authenticated USER dashboard.
  *
@@ -38,8 +40,12 @@ public class HomeActivity extends AppCompatActivity {
     // Charging station navigation views.
     private TextView tvViewAllStations;
     private LinearLayout layoutBrowseStations;
-    private TextView navStations;
     private LinearLayout layoutNearbyStations;
+
+    // Booking history navigation views.
+    private LinearLayout layoutMyBookings;
+
+    private BottomNavigationHelper bottomNavigationHelper;
 
     // Prevent blocking the main UI thread.
     private final ExecutorService sessionExecutor =
@@ -48,7 +54,7 @@ public class HomeActivity extends AppCompatActivity {
     // Dashboard state.
     private boolean isLoggingOut = false;
     private boolean isSessionValid = false;
-    private boolean isOpeningStations = false;
+    private boolean isOpeningDashboardScreen = false;
 
     // Prevent outdated session validation results.
     private int validationGeneration = 0;
@@ -65,6 +71,15 @@ public class HomeActivity extends AppCompatActivity {
         );
 
         initializeViews();
+
+        bottomNavigationHelper = new BottomNavigationHelper(
+                this,
+                BottomNavigationHelper.Tab.HOME
+        );
+
+        setupListeners();
+
+        setDashboardActionsEnabled(false);
 
         setupListeners();
 
@@ -88,12 +103,15 @@ public class HomeActivity extends AppCompatActivity {
         layoutBrowseStations =
                 findViewById(R.id.layoutBrowseStations);
 
-        navStations =
-                findViewById(R.id.navStations);
-
         layoutNearbyStations =
                 findViewById(R.id.layoutNearbyStations);
+
+        layoutMyBookings =
+                findViewById(R.id.layoutMyBookings);
+
     }
+
+
 
     /**
      * Configure dashboard menu and station navigation.
@@ -112,13 +130,18 @@ public class HomeActivity extends AppCompatActivity {
                 view -> openStationList()
         );
 
-        navStations.setOnClickListener(
-                view -> openStationList()
-        );
-
         layoutNearbyStations.setOnClickListener(
                 view -> openMap()
         );
+
+        layoutMyBookings.setOnClickListener(
+                view -> openMyBookings()
+        );
+
+        layoutMyBookings.setOnClickListener(
+                view -> openMyBookings()
+        );
+
     }
 
     /**
@@ -130,7 +153,9 @@ public class HomeActivity extends AppCompatActivity {
 
         super.onResume();
 
-        isOpeningStations = false;
+        isOpeningDashboardScreen = false;
+
+        bottomNavigationHelper.onResume();
 
         if (!isLoggingOut) {
 
@@ -220,11 +245,10 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     /**
-     * Enable or disable authenticated dashboard actions.
+     * Enables or disables authenticated dashboard actions.
      */
     private void setDashboardActionsEnabled(
             boolean enabled
-
     ) {
 
         ivMenu.setEnabled(enabled);
@@ -233,11 +257,12 @@ public class HomeActivity extends AppCompatActivity {
 
         layoutBrowseStations.setEnabled(enabled);
 
-        navStations.setEnabled(enabled);
-
         layoutNearbyStations.setEnabled(enabled);
-    }
 
+        layoutMyBookings.setEnabled(enabled);
+
+        bottomNavigationHelper.setNavigationEnabled(enabled);
+    }
     /**
      * Open the charging station map after session validation.
      */
@@ -245,14 +270,14 @@ public class HomeActivity extends AppCompatActivity {
 
         if (!isSessionValid
                 || isLoggingOut
-                || isOpeningStations
+                || isOpeningDashboardScreen
                 || isFinishing()
                 || isDestroyed()) {
 
             return;
         }
 
-        isOpeningStations = true;
+        isOpeningDashboardScreen = true;
 
         setDashboardActionsEnabled(false);
 
@@ -273,14 +298,14 @@ public class HomeActivity extends AppCompatActivity {
 
         if (!isSessionValid
                 || isLoggingOut
-                || isOpeningStations
+                || isOpeningDashboardScreen
                 || isFinishing()
                 || isDestroyed()) {
 
             return;
         }
 
-        isOpeningStations = true;
+        isOpeningDashboardScreen = true;
 
         setDashboardActionsEnabled(false);
 
@@ -293,13 +318,43 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     /**
+     * Opens booking history after session validation.
+     *
+     * Prevents duplicate navigation and restricts access
+     * until the authenticated USER session is validated.
+     */
+    private void openMyBookings() {
+
+        if (!isSessionValid
+                || isLoggingOut
+                || isOpeningDashboardScreen
+                || isFinishing()
+                || isDestroyed()) {
+
+            return;
+        }
+
+        isOpeningDashboardScreen = true;
+
+        setDashboardActionsEnabled(false);
+
+        Intent intent = new Intent(
+                HomeActivity.this,
+                MyBookingsActivity.class
+        );
+
+        startActivity(intent);
+    }
+
+
+    /**
      * Display dashboard popup menu.
      */
     private void showHomeMenu(View anchor) {
 
         if (!isSessionValid
                 || isLoggingOut
-                || isOpeningStations) {
+                || isOpeningDashboardScreen) {
 
             return;
         }
@@ -335,7 +390,7 @@ public class HomeActivity extends AppCompatActivity {
 
         if (!isSessionValid
                 || isLoggingOut
-                || isOpeningStations) {
+                || isOpeningDashboardScreen) {
 
             return;
         }
@@ -361,7 +416,7 @@ public class HomeActivity extends AppCompatActivity {
     private void performLogout() {
 
         if (isLoggingOut
-                || isOpeningStations
+                || isOpeningDashboardScreen
                 || isFinishing()
                 || isDestroyed()) {
 

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    app:cardBackgroundColor="@color/ev_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/ev_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Booking ID and status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvBookingId"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ev_text_secondary"
+                android:textSize="13sp"
+                tools:text="Booking #104" />
+
+            <TextView
+                android:id="@+id/tvBookingStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ev_success"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="CONFIRMED" />
+
+        </LinearLayout>
+
+        <!-- Charging station -->
+        <TextView
+            android:id="@+id/tvBookingStationName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/ev_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Tata Power" />
+
+        <TextView
+            android:id="@+id/tvBookingLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/ev_text_secondary"
+            android:textSize="14sp"
+            tools:text="Ahmedabad, Gujarat" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/ev_border" />
+
+        <!-- Booking date -->
+        <TextView
+            android:id="@+id/tvBookingDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ev_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="30 Nov 2026" />
+
+        <!-- Booking time -->
+        <TextView
+            android:id="@+id/tvBookingTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/ev_text_secondary"
+            android:textSize="14sp"
+            tools:text="10:00 AM - 11:00 AM" />
+
+        <!-- Advance amount -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/booking_advance_label"
+                android:textColor="@color/ev_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvBookingAdvanceAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ev_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="₹15.00" />
+
+        </LinearLayout>
+
+        <!-- Booking details action -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBookingDetails"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/booking_view_details"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/ev_primary"
+            app:cornerRadius="10dp" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

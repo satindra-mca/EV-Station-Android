@@ -279,4 +279,20 @@
     <string name="confirmation_home">Back to Home</string>
     <string name="confirmation_success_icon">Booking successful</string>
 
+    <!-- My Bookings -->
+    <string name="my_bookings_title">My Bookings</string>
+    <string name="desc_my_bookings_back">Go back</string>
+    <string name="loading_bookings">Loading your bookings...</string>
+    <string name="no_bookings_found">You have no bookings yet.</string>
+    <string name="bookings_load_error">Unable to load your bookings.</string>
+    <string name="booking_network_error">Network error. Please try again.</string>
+    <string name="booking_count">%1$d bookings found</string>
+    <string name="booking_id_label">Booking #%1$d</string>
+    <string name="booking_view_details">View Details</string>
+    <string name="booking_advance_label">Advance amount</string>
+    <string name="my_booking_currency_format">₹%1$s</string>
+    <string name="booking_status_unknown">Unknown</string>
+    <string name="booking_station_unknown">Charging Station</string>
+    <string name="booking_value_unavailable">Not available</string>
+
 </resources>

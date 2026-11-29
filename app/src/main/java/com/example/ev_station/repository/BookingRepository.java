@@ -11,6 +11,11 @@ import com.example.ev_station.model.response.BookingResponse;
 
 import retrofit2.Call;
 
+import com.example.ev_station.model.request.BookingCancellationRequest;
+import com.example.ev_station.model.response.BookingHistoryResponse;
+
+import java.util.List;
+
 /**
  * Repository responsible for booking data operations.
  */
@@ -55,4 +60,35 @@ public class BookingRepository {
                 request
         );
     }
+
+    /**
+     * Retrieves the authenticated user's booking history.
+     */
+    public Call<List<BookingHistoryResponse>> getMyBookings() {
+
+        return bookingApi.getMyBookings();
+    }
+
+    /**
+     * Retrieves detailed information for a booking.
+     */
+    public Call<BookingHistoryResponse> getBookingById(
+            Long bookingId) {
+
+        return bookingApi.getBookingById(bookingId);
+    }
+
+    /**
+     * Cancels a booking using the backend cancellation API.
+     */
+    public Call<BookingResponse> cancelBooking(
+            Long bookingId,
+            BookingCancellationRequest request) {
+
+        return bookingApi.cancelBooking(
+                bookingId,
+                request
+        );
+    }
+
 }
