@@ -220,4 +220,63 @@
     <string name="connector_availability_note">Time slot availability is checked separately.</string>
     <string name="connector_selected_format">Connector %1$d selected</string>
 
+    <!-- Advance Payment -->
+    <string name="payment_title">Advance Payment</string>
+    <string name="payment_back">Go back</string>
+    <string name="payment_booking_id">Booking #%1$d</string>
+    <string name="payment_subtitle">Complete your slot reservation</string>
+    <string name="payment_summary">Booking Summary</string>
+    <string name="payment_slot">Charging Slot</string>
+    <string name="payment_estimated">Estimated Amount</string>
+    <string name="payment_advance">Advance (20%)</string>
+    <string name="payment_remaining">Estimated Remaining</string>
+    <string name="payment_payable">Advance Payable</string>
+    <string name="payment_expiry">Payment expiry: %1$s</string>
+    <string name="payment_demo_title">Demo Payment</string>
+    <string name="payment_demo_description">This is a simulated payment. No real money will be deducted.</string>
+    <string name="payment_confirm">Confirm Payment</string>
+    <string name="payment_processing">Confirming payment…</string>
+    <string name="payment_invalid_booking">Invalid booking details.</string>
+    <string name="payment_success">Payment confirmed successfully.</string>
+    <string name="payment_failed">Unable to confirm payment. Please try again.</string>
+    <string name="payment_expired">Your payment session has expired.</string>
+    <string name="payment_currency">₹%1$s</string>
+    <string name="payment_placeholder">—</string>
+
+    <!-- Payment integration messages -->
+    <string name="payment_uncertain">Payment status could not be verified. Retry using the same booking.</string>
+
+    <string name="payment_rejected">Payment rejected. The booking may have expired or may no longer be eligible for payment.</string>
+
+    <string name="payment_unauthorized">Your session has expired. Please log in again.</string>
+
+    <string name="payment_forbidden">You are not allowed to pay for this booking.</string>
+
+    <string name="payment_booking_not_found">Booking not found.</string>
+
+    <string name="payment_success_title">Booking Confirmed</string>
+
+    <string name="payment_success_details">Booking #%1$d\n\nAdvance paid: %2$s\nBooking status: CONFIRMED\nPayment status: PAID\n\nSimulated payment completed successfully.</string>
+
+    <string name="payment_leave_title">Leave Payment?</string>
+
+    <string name="payment_leave_message">Leaving this screen does not cancel your booking. An unpaid booking may continue to reserve the slot until its payment expiry.</string>
+
+    <string name="payment_leave">Leave</string>
+
+    <!-- Booking Confirmation -->
+    <string name="confirmation_title">Booking Confirmation</string>
+    <string name="confirmation_success">Booking Confirmed!</string>
+    <string name="confirmation_subtitle">Your charging slot has been reserved.</string>
+    <string name="confirmation_details">Booking Details</string>
+    <string name="confirmation_start_time">Start Time: %1$s</string>
+    <string name="confirmation_end_time">End Time: %1$s</string>
+    <string name="confirmation_estimated">Estimated Amount: %1$s</string>
+    <string name="confirmation_advance">Advance Paid: %1$s</string>
+    <string name="confirmation_remaining">Estimated Remaining: %1$s</string>
+    <string name="confirmation_booking_status">Booking Status: CONFIRMED</string>
+    <string name="confirmation_payment_status">Payment Status: PAID</string>
+    <string name="confirmation_home">Back to Home</string>
+    <string name="confirmation_success_icon">Booking successful</string>
+
 </resources>

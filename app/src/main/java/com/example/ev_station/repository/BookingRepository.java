@@ -5,6 +5,7 @@ import android.content.Context;
 import com.example.ev_station.api.ApiClient;
 import com.example.ev_station.api.BookingApi;
 import com.example.ev_station.model.request.BookingRequest;
+import com.example.ev_station.model.request.PaymentRequest;
 import com.example.ev_station.model.response.BookingPreviewResponse;
 import com.example.ev_station.model.response.BookingResponse;
 
@@ -40,5 +41,18 @@ public class BookingRepository {
             BookingRequest request) {
 
         return bookingApi.createBooking(request);
+    }
+
+    /**
+     * Confirms a simulated advance payment.
+     */
+    public Call<BookingResponse> confirmPayment(
+            Long bookingId,
+            PaymentRequest request) {
+
+        return bookingApi.confirmPayment(
+                bookingId,
+                request
+        );
     }
 }

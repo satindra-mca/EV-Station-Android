@@ -1582,15 +1582,44 @@ public class SlotBookingActivity extends AppCompatActivity {
                 setCreationLoading(false);
                 showBookingMessage(getString(R.string.booking_create_success, result.getId()), false);
                 tvBookingAvailabilityMessage.setTextColor(ContextCompat.getColor(SlotBookingActivity.this, R.color.ev_success));
-                new AlertDialog.Builder(SlotBookingActivity.this)
-                        .setTitle(R.string.booking_create_success_title)
-                        .setMessage(getString(R.string.booking_create_result, result.getId(),
-                                formatBookingDecimal(result.getEstimatedAmount()),
-                                formatBookingDecimal(result.getAdvanceAmount()), result.getStatus(),
-                                result.getPaymentStatus(), result.getPaymentExpiresAt().replace('T', ' ')))
-                        .setCancelable(false)
-                        .setPositiveButton(android.R.string.ok, (dialog, which) -> finish())
-                        .show();
+                // Open payment screen using server-confirmed booking details.
+                Intent paymentIntent = new Intent(
+                        SlotBookingActivity.this,
+                        PaymentActivity.class
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_BOOKING_ID,
+                        result.getId().longValue()
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_START_TIME,
+                        result.getStartTime()
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_END_TIME,
+                        result.getEndTime()
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_ESTIMATED_AMOUNT,
+                        result.getEstimatedAmount().toPlainString()
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_ADVANCE_AMOUNT,
+                        result.getAdvanceAmount().toPlainString()
+                );
+
+                paymentIntent.putExtra(
+                        PaymentActivity.EXTRA_PAYMENT_EXPIRY,
+                        result.getPaymentExpiresAt()
+                );
+
+                startActivity(paymentIntent);
+                finish();
             }
             @Override public void onFailure(Call<BookingResponse> call, Throwable throwable) {
                 if (!isActivityAvailable() || call.isCanceled() || call != creationCall) return;

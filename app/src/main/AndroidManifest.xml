@@ -62,6 +62,16 @@
             android:name=".activity.SlotBookingActivity"
             android:exported="false" />
 
+        <!-- Advance Payment Activity -->
+        <activity
+            android:name=".activity.PaymentActivity"
+            android:exported="false" />
+
+        <!-- Booking Confirmation Activity -->
+        <activity
+            android:name=".activity.BookingConfirmationActivity"
+            android:exported="false" />
+
         <!-- Google Maps Activity -->
         <activity
             android:name=".activity.MapActivity"
