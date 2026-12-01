@@ -295,4 +295,39 @@
     <string name="booking_station_unknown">Charging Station</string>
     <string name="booking_value_unavailable">Not available</string>
 
+
+    <!-- Simulated Payment History -->
+    <string name="payment_history_title">Payment History</string>
+    <string name="payment_history_back_desc">Back to dashboard</string>
+
+    <string name="payment_history_disclaimer">Simulated payments only. No real money is transferred.</string>
+
+    <!-- Payment summary -->
+    <string name="payment_history_total_paid">Total Paid</string>
+    <string name="payment_history_total_refunded">Total Refunded</string>
+    <string name="payment_history_net_paid">Net Paid</string>
+    <string name="payment_history_total_charges">Cancellation Charges</string>
+    <string name="payment_history_zero_amount">₹0.00</string>
+
+    <!-- Payment records -->
+    <string name="payment_history_records">Payment Records</string>
+    <string name="payment_history_count">%1$d payments</string>
+    <string name="payment_history_booking_id">Booking #%1$d</string>
+    <string name="payment_history_advance">Advance Paid</string>
+    <string name="payment_history_refund">Refund Amount</string>
+    <string name="payment_history_charge">Cancellation Charge</string>
+    <string name="payment_history_created_at">Booking Created: %1$s</string>
+
+    <!-- Payment statuses -->
+    <string name="payment_history_status_paid">Paid</string>
+    <string name="payment_history_status_refunded">Refunded</string>
+    <string name="payment_history_status_partial">Partially Refunded</string>
+
+    <!-- Screen states -->
+    <string name="payment_history_loading">Loading payment history...</string>
+    <string name="payment_history_empty">No simulated payments found.</string>
+    <string name="payment_history_error">Unable to load payment history.</string>
+    <string name="payment_history_retry">Retry</string>
+
+
 </resources>

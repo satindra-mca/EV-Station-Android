@@ -42,8 +42,9 @@ public class HomeActivity extends AppCompatActivity {
     private LinearLayout layoutBrowseStations;
     private LinearLayout layoutNearbyStations;
 
-    // Booking history navigation views.
+    // Booking and payment history navigation views.
     private LinearLayout layoutMyBookings;
+    private LinearLayout layoutPaymentHistory;
 
     private BottomNavigationHelper bottomNavigationHelper;
 
@@ -80,10 +81,6 @@ public class HomeActivity extends AppCompatActivity {
         setupListeners();
 
         setDashboardActionsEnabled(false);
-
-        setupListeners();
-
-        setDashboardActionsEnabled(false);
     }
 
     /**
@@ -109,12 +106,12 @@ public class HomeActivity extends AppCompatActivity {
         layoutMyBookings =
                 findViewById(R.id.layoutMyBookings);
 
+        layoutPaymentHistory =
+                findViewById(R.id.layoutPaymentHistory);
     }
 
-
-
     /**
-     * Configure dashboard menu and station navigation.
+     * Configure dashboard menu and navigation actions.
      */
     private void setupListeners() {
 
@@ -138,12 +135,10 @@ public class HomeActivity extends AppCompatActivity {
                 view -> openMyBookings()
         );
 
-        layoutMyBookings.setOnClickListener(
-                view -> openMyBookings()
+        layoutPaymentHistory.setOnClickListener(
+                view -> openPaymentHistory()
         );
-
     }
-
     /**
      * Validate the session whenever the dashboard
      * becomes active.
@@ -247,9 +242,7 @@ public class HomeActivity extends AppCompatActivity {
     /**
      * Enables or disables authenticated dashboard actions.
      */
-    private void setDashboardActionsEnabled(
-            boolean enabled
-    ) {
+    private void setDashboardActionsEnabled(boolean enabled) {
 
         ivMenu.setEnabled(enabled);
 
@@ -260,6 +253,8 @@ public class HomeActivity extends AppCompatActivity {
         layoutNearbyStations.setEnabled(enabled);
 
         layoutMyBookings.setEnabled(enabled);
+
+        layoutPaymentHistory.setEnabled(enabled);
 
         bottomNavigationHelper.setNavigationEnabled(enabled);
     }
@@ -341,6 +336,35 @@ public class HomeActivity extends AppCompatActivity {
         Intent intent = new Intent(
                 HomeActivity.this,
                 MyBookingsActivity.class
+        );
+
+        startActivity(intent);
+    }
+
+    /**
+     * Opens simulated payment history after
+     * successful USER session validation.
+     *
+     * Prevents duplicate dashboard navigation.
+     */
+    private void openPaymentHistory() {
+
+        if (!isSessionValid
+                || isLoggingOut
+                || isOpeningDashboardScreen
+                || isFinishing()
+                || isDestroyed()) {
+
+            return;
+        }
+
+        isOpeningDashboardScreen = true;
+
+        setDashboardActionsEnabled(false);
+
+        Intent intent = new Intent(
+                HomeActivity.this,
+                PaymentHistoryActivity.class
         );
 
         startActivity(intent);

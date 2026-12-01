@@ -77,6 +77,10 @@
             android:name=".activity.MyBookingsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activity.PaymentHistoryActivity"
+            android:exported="false" />
+
         <!-- Booking Details Activity -->
         <activity
             android:name=".activity.BookingDetailsActivity"
