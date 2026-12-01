@@ -42,6 +42,26 @@
             android:name=".activity.HomeActivity"
             android:exported="false" />
 
+        <!-- Owner Dashboard Activity -->
+        <activity
+            android:name=".activity.OwnerDashboardActivity"
+            android:exported="false" />
+
+        <!-- Owner Chargers Activity -->
+        <activity
+            android:name=".activity.OwnerChargersActivity"
+            android:exported="false" />
+
+        <!-- Owner Connectors Activity -->
+        <activity
+            android:name=".activity.OwnerConnectorsActivity"
+            android:exported="false" />
+
+        <!-- Owner Bookings Activity -->
+        <activity
+            android:name=".activity.OwnerBookingsActivity"
+            android:exported="false" />
+
         <!-- Station List Activity -->
         <activity
             android:name=".activity.StationListActivity"

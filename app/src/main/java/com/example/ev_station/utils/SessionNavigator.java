@@ -5,6 +5,7 @@ import android.content.Intent;
 
 import com.example.ev_station.activity.HomeActivity;
 import com.example.ev_station.activity.LoginActivity;
+import com.example.ev_station.activity.OwnerDashboardActivity;
 
 /**
  * Central navigation utility for authenticated users.
@@ -15,6 +16,13 @@ import com.example.ev_station.activity.LoginActivity;
 public final class SessionNavigator {
 
     private SessionNavigator() {
+    }
+
+    /**
+     * Checks whether a dashboard is implemented for the given role.
+     */
+    public static boolean isDashboardAvailable(String role) {
+        return "USER".equals(role) || "OWNER".equals(role);
     }
 
     /**
@@ -37,9 +45,18 @@ public final class SessionNavigator {
             return true;
         }
 
+        if ("OWNER".equals(role)) {
+
+            navigateAndClearTask(
+                    activity,
+                    OwnerDashboardActivity.class
+            );
+
+            return true;
+        }
+
         /*
-         * OWNER and ADMIN dashboards will be
-         * integrated in their respective modules.
+         * ADMIN dashboard will be integrated in its module.
          */
         return false;
     }

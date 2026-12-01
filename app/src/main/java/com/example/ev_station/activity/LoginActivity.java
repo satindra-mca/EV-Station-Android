@@ -297,10 +297,10 @@ public class LoginActivity extends AppCompatActivity {
             String role = response.getRole();
 
             /*
-             * Only the USER dashboard is currently available.
+             * Allow only roles with an available dashboard.
              * Do not persist unsupported dashboard sessions.
              */
-            if (!"USER".equals(role)) {
+            if (!SessionNavigator.isDashboardAvailable(role)) {
 
                 runOnUiThread(() -> {
 
@@ -352,10 +352,20 @@ public class LoginActivity extends AppCompatActivity {
                         getString(R.string.login_success)
                 );
 
-                SessionNavigator.navigateToDashboard(
-                        LoginActivity.this,
-                        role
-                );
+                boolean navigated =
+                        SessionNavigator.navigateToDashboard(
+                                LoginActivity.this,
+                                role
+                        );
+
+                if (!navigated) {
+
+                    showMessage(
+                            getString(
+                                    R.string.dashboard_not_available
+                            )
+                    );
+                }
             });
         });
     }

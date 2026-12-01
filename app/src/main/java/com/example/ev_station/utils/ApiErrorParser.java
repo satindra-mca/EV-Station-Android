@@ -66,6 +66,18 @@ public final class ApiErrorParser {
             return apiError.getMessage();
         }
 
+        // Fall back to field-level validation errors if present.
+        if (apiError != null &&
+                apiError.getErrors() != null &&
+                !apiError.getErrors().isEmpty()) {
+
+            for (String fieldMessage : apiError.getErrors().values()) {
+                if (fieldMessage != null && !fieldMessage.trim().isEmpty()) {
+                    return fieldMessage.trim();
+                }
+            }
+        }
+
         // Provide fallback messages.
         switch (statusCode) {
 

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Owner Dashboard Header & Menu -->
+    <string name="owner_dashboard_title">Owner Dashboard</string>
+    <string name="owner_greeting">Hello, %1$s</string>
+    <string name="owner_default_greeting">Hello, Station Owner</string>
+    <string name="owner_role_badge">STATION OWNER</string>
+    <string name="owner_menu">Open owner menu</string>
+    <string name="owner_refresh">Refresh</string>
+
+    <!-- Assigned Charging Station -->
+    <string name="owner_station_section">Assigned Charging Station</string>
+    <string name="owner_station_id_meta">Station #%1$d • %2$s</string>
+    <string name="owner_station_coordinates">Coordinates: %1$.4f, %2$.4f</string>
+    <string name="owner_station_source">Source: %1$s</string>
+    <string name="owner_station_unknown">Not specified</string>
+    <string name="owner_station_status_active">ACTIVE</string>
+    <string name="owner_station_status_inactive">INACTIVE</string>
+
+    <!-- Overview Summary Cards -->
+    <string name="owner_summary_section">Station Overview</string>
+    <string name="owner_summary_chargers">Chargers</string>
+    <string name="owner_summary_connectors">Connectors</string>
+    <string name="owner_summary_today">Today\'s Bookings</string>
+    <string name="owner_summary_tomorrow">Tomorrow\'s Bookings</string>
+    <string name="owner_summary_placeholder">—</string>
+
+    <!-- Operations -->
+    <string name="owner_operations_section">Station Management</string>
+    <string name="owner_manage_chargers_title">Manage Chargers</string>
+    <string name="owner_manage_chargers_subtitle">View, add, edit, or delete station chargers</string>
+    <string name="owner_manage_connectors_title">Manage Connectors</string>
+    <string name="owner_manage_connectors_subtitle">Configure connector numbers and availability status</string>
+    <string name="owner_today_bookings_title">Today\'s Bookings</string>
+    <string name="owner_today_bookings_subtitle">Monitor charging slots scheduled for today</string>
+    <string name="owner_tomorrow_bookings_title">Tomorrow\'s Bookings</string>
+    <string name="owner_tomorrow_bookings_subtitle">Review upcoming reservations for tomorrow</string>
+    <string name="owner_feature_coming_soon">%1$s will be enabled in the next phase.</string>
+
+    <!-- States & Errors -->
+    <string name="owner_loading_station">Loading assigned station details…</string>
+    <string name="owner_station_not_assigned_title">No Station Assigned</string>
+    <string name="owner_station_not_assigned_message">No charging station is currently assigned to your owner account. Contact an administrator to assign a station.</string>
+    <string name="owner_load_error_title">Unable to Load Dashboard</string>
+    <string name="owner_load_error_message">Unable to load your assigned charging station details. Please try again.</string>
+    <string name="owner_invalid_response">Invalid station response received from server.</string>
+    <string name="owner_access_denied_title">Access Denied</string>
+    <string name="owner_access_denied_message">Your account does not have permission to access the owner dashboard.</string>
+    <string name="owner_unauthorized">Authentication failed. Please retry or sign in again.</string>
+    <string name="owner_session_expired">Your session has expired. Please sign in again.</string>
+
+    <!-- Charger Management -->
+    <string name="owner_chargers_title">Manage Chargers</string>
+    <string name="owner_chargers_back_desc">Back to owner dashboard</string>
+    <string name="owner_chargers_add">Add Charger</string>
+    <string name="owner_chargers_edit">Edit</string>
+    <string name="owner_chargers_delete">Delete</string>
+    <string name="owner_chargers_count">%1$d chargers</string>
+    <string name="owner_chargers_loading">Loading station chargers…</string>
+    <string name="owner_chargers_empty">No chargers configured yet. Tap Add Charger to add one.</string>
+    <string name="owner_chargers_load_error">Unable to load station chargers.</string>
+    <string name="owner_charger_pricing_empty">No charger types configured on the server. Contact an administrator.</string>
+    <string name="owner_charger_pricing_load_error">Unable to load configured charger types. Please retry.</string>
+    <string name="owner_charger_type_option">%1$s (₹%2$s/kWh)</string>
+
+    <!-- Charger Dialog -->
+    <string name="owner_charger_add_title">Add Charger</string>
+    <string name="owner_charger_edit_title">Edit Charger</string>
+    <string name="owner_charger_type_hint">Charger Type</string>
+    <string name="owner_charger_rating_hint">Charger Rating (e.g. 3.3 or 30 kW)</string>
+    <string name="owner_charger_connector_rating_hint">Connector Rating (e.g. 3.3 or 30 kW)</string>
+    <string name="owner_charger_count_hint">Number of Connectors</string>
+    <string name="owner_charger_pricing_note">Price per kWh is assigned automatically by the server based on the charger type.</string>
+    <string name="owner_charger_save">Save</string>
+    <string name="owner_charger_cancel">Cancel</string>
+    <string name="owner_charger_type_required">Charger type is required</string>
+    <string name="owner_charger_rating_required">Charger rating is required</string>
+    <string name="owner_charger_connector_rating_required">Connector rating is required</string>
+    <string name="owner_charger_count_invalid">Enter a valid positive number of connectors</string>
+    <string name="owner_charger_created">Charger added successfully.</string>
+    <string name="owner_charger_updated">Charger updated successfully.</string>
+    <string name="owner_charger_deleted">Charger deleted successfully.</string>
+    <string name="owner_charger_delete_title">Delete Charger?</string>
+    <string name="owner_charger_delete_message">Are you sure you want to delete charger \"%1$s\"? Chargers with existing bookings cannot be deleted.</string>
+    <string name="owner_charger_delete_conflict">Cannot delete this charger because booking records exist.</string>
+
+    <!-- Connector Management -->
+    <string name="owner_connectors_title">Manage Connectors</string>
+    <string name="owner_connectors_back_desc">Back to owner dashboard</string>
+    <string name="owner_connectors_add">Add Connector</string>
+    <string name="owner_connectors_count">%1$d connectors</string>
+    <string name="owner_connectors_filter_hint">Filter by Charger</string>
+    <string name="owner_connectors_filter_all">All Chargers</string>
+    <string name="owner_connectors_loading">Loading station connectors…</string>
+    <string name="owner_connectors_empty">No connectors found. Tap Add Connector to create one.</string>
+    <string name="owner_connectors_no_chargers">No chargers exist yet. Add a charger before creating connectors.</string>
+    <string name="owner_connectors_load_error">Unable to load station connectors.</string>
+    <string name="owner_connector_charger_label">%1$s • Charger #%2$d</string>
+    <string name="owner_connector_charger_fallback">Charger #%1$d</string>
+
+    <!-- Connector Dialog -->
+    <string name="owner_connector_add_title">Add Connector</string>
+    <string name="owner_connector_edit_title">Edit Connector</string>
+    <string name="owner_connector_charger_hint">Charger</string>
+    <string name="owner_connector_number_hint">Connector Number (e.g. 1, 2)</string>
+    <string name="owner_connector_status_hint">Status</string>
+    <string name="owner_connector_status_note">Only AVAILABLE or OCCUPIED connectors can accept new user bookings.</string>
+    <string name="owner_connector_charger_required">Please select a charger</string>
+    <string name="owner_connector_number_invalid">Enter a valid positive connector number</string>
+    <string name="owner_connector_number_duplicate">This connector number already exists on the selected charger</string>
+    <string name="owner_connector_status_required">Please select a status</string>
+    <string name="owner_connector_created">Connector added successfully.</string>
+    <string name="owner_connector_updated">Connector updated successfully.</string>
+    <string name="owner_connector_deleted">Connector deleted successfully.</string>
+    <string name="owner_connector_delete_title">Delete Connector?</string>
+    <string name="owner_connector_delete_message">Are you sure you want to delete Connector #%1$d? Connectors with existing bookings cannot be deleted.</string>
+    <string name="owner_connector_delete_conflict">Cannot delete this connector because booking records exist.</string>
+
+    <!-- Owner Bookings -->
+    <string name="owner_bookings_title">Station Bookings</string>
+    <string name="owner_bookings_tab_today">Today</string>
+    <string name="owner_bookings_tab_tomorrow">Tomorrow</string>
+    <string name="owner_bookings_count">%1$d bookings</string>
+    <string name="owner_bookings_loading">Loading station bookings…</string>
+    <string name="owner_bookings_empty_today">No bookings scheduled for today.</string>
+    <string name="owner_bookings_empty_tomorrow">No bookings scheduled for tomorrow.</string>
+    <string name="owner_bookings_load_error">Unable to load station bookings.</string>
+    <string name="owner_booking_charger_connector">%1$s • Connector #%2$d</string>
+    <string name="owner_booking_payment_status">Payment: %1$s</string>
+    <string name="owner_booking_estimated_label">Estimated: %1$s</string>
+    <string name="owner_booking_final_label">Final: %1$s</string>
+    <string name="owner_booking_advance_label">Advance</string>
+    <string name="owner_booking_refund_info">Refund: %1$s • Charge: %2$s</string>
+
+</resources>
