@@ -2,6 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
+        android:id="@+id/action_profile"
+        android:title="@string/home_menu_profile" />
+
+    <item
+        android:id="@+id/action_favourites"
+        android:title="@string/home_menu_favourites" />
+
+    <item
+        android:id="@+id/action_wallet"
+        android:title="@string/home_menu_wallet" />
+
+    <item
         android:id="@+id/action_logout"
         android:title="@string/logout" />
 

@@ -1,7 +1,13 @@
 package com.example.ev_station.activity;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -23,7 +29,9 @@ import com.google.android.material.button.MaterialButton;
 
 import java.io.IOException;
 import java.net.SocketTimeoutException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -41,8 +49,20 @@ import com.example.ev_station.utils.BottomNavigationHelper;
  */
 public class StationListActivity extends AppCompatActivity {
 
+    public static final String EXTRA_SEARCH_QUERY = "search_query";
+
+    public static Intent createSearchIntent(Context context, String query) {
+        Intent intent = new Intent(context, StationListActivity.class);
+        if (!TextUtils.isEmpty(query)) {
+            intent.putExtra(EXTRA_SEARCH_QUERY, query);
+        }
+        return intent;
+    }
+
     private ImageView ivStationBack;
     private ImageView ivStationMessage;
+    private EditText etStationSearch;
+    private ImageView ivStationSearchClear;
 
     private TextView tvStationCount;
     private TextView tvStationMessage;
@@ -55,6 +75,8 @@ public class StationListActivity extends AppCompatActivity {
     private MaterialButton btnStationRetry;
 
     private StationAdapter stationAdapter;
+    private final List<ChargingStationResponse> allStations = new ArrayList<>();
+    private String currentQuery = "";
     private StationRepository stationRepository;
     private SessionManager sessionManager;
 
@@ -90,10 +112,13 @@ public class StationListActivity extends AppCompatActivity {
 
         setupListeners();
 
-        showLoading();
-
-        setupRecyclerView();
-        setupListeners();
+        String initialQuery = getIntent().getStringExtra(EXTRA_SEARCH_QUERY);
+        if (!TextUtils.isEmpty(initialQuery)) {
+            currentQuery = initialQuery.trim();
+            etStationSearch.setText(currentQuery);
+            etStationSearch.setSelection(currentQuery.length());
+            ivStationSearchClear.setVisibility(View.VISIBLE);
+        }
 
         showLoading();
     }
@@ -130,6 +155,14 @@ public class StationListActivity extends AppCompatActivity {
 
         ivStationMessage = findViewById(
                 R.id.ivStationMessage
+        );
+
+        etStationSearch = findViewById(
+                R.id.etStationSearch
+        );
+
+        ivStationSearchClear = findViewById(
+                R.id.ivStationSearchClear
         );
 
         tvStationCount = findViewById(
@@ -215,6 +248,27 @@ public class StationListActivity extends AppCompatActivity {
                     && !navigatingToLogin) {
 
                 validateSession(true);
+            }
+        });
+
+        ivStationSearchClear.setOnClickListener(view -> etStationSearch.setText(""));
+
+        etStationSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                currentQuery = s == null ? "" : s.toString().trim();
+                ivStationSearchClear.setVisibility(currentQuery.isEmpty() ? View.GONE : View.VISIBLE);
+                if (stationsLoaded) {
+                    applySearchFilter();
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
             }
         });
     }
@@ -383,25 +437,54 @@ public class StationListActivity extends AppCompatActivity {
             return;
         }
 
-        stationAdapter.setStations(stations);
+        allStations.clear();
+        for (ChargingStationResponse station : stations) {
+            if (station != null) {
+                allStations.add(station);
+            }
+        }
 
         stationsLoaded = true;
+        applySearchFilter();
+    }
 
-        int stationCount =
-                stationAdapter.getItemCount();
+    private void applySearchFilter() {
+        List<ChargingStationResponse> filtered = new ArrayList<>();
+        String queryLower = currentQuery.toLowerCase(Locale.ROOT);
+
+        for (ChargingStationResponse station : allStations) {
+            if (queryLower.isEmpty() || matchesQuery(station, queryLower)) {
+                filtered.add(station);
+            }
+        }
+
+        stationAdapter.setStations(filtered);
+        int stationCount = stationAdapter.getItemCount();
 
         if (stationCount == 0) {
-
-            showMessage(
-                    R.string.no_stations_found,
-                    false,
-                    true
-            );
-
+            if (!currentQuery.isEmpty()) {
+                showSearchEmpty(currentQuery);
+            } else {
+                showMessage(R.string.no_stations_found, false, true);
+            }
             return;
         }
 
         showStationList(stationCount);
+    }
+
+    private boolean matchesQuery(ChargingStationResponse station, String queryLower) {
+        return containsLower(station.getCpoName(), queryLower)
+                || containsLower(station.getLocation(), queryLower)
+                || containsLower(station.getCityVillage(), queryLower)
+                || containsLower(station.getDistrict(), queryLower)
+                || containsLower(station.getState(), queryLower)
+                || containsLower(station.getGovtPrivate(), queryLower)
+                || containsLower(station.getStatus(), queryLower);
+    }
+
+    private boolean containsLower(String value, String queryLower) {
+        return value != null && value.toLowerCase(Locale.ROOT).contains(queryLower);
     }
 
     /**
@@ -550,13 +633,24 @@ public class StationListActivity extends AppCompatActivity {
         rvStations.setVisibility(View.VISIBLE);
 
         tvStationCount.setText(
-                getString(
-                        R.string.station_list_count,
-                        stationCount
-                )
+                currentQuery.isEmpty()
+                        ? getString(R.string.station_list_count, stationCount)
+                        : getString(R.string.station_search_count, stationCount, currentQuery)
         );
 
         tvStationCount.setVisibility(View.VISIBLE);
+    }
+
+    private void showSearchEmpty(String query) {
+        layoutStationLoading.setVisibility(View.GONE);
+        rvStations.setVisibility(View.GONE);
+        tvStationCount.setVisibility(View.GONE);
+
+        layoutStationMessage.setVisibility(View.VISIBLE);
+        tvStationMessage.setText(getString(R.string.station_search_empty, query));
+        btnStationRetry.setVisibility(View.GONE);
+        ivStationMessage.setImageResource(android.R.drawable.ic_dialog_info);
+        ivStationMessage.setColorFilter(ContextCompat.getColor(this, R.color.ev_text_secondary));
     }
 
     /**

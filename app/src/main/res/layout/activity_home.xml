@@ -18,10 +18,13 @@
         android:paddingEnd="16dp"
         android:background="#003D32">
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ivMenu"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:scaleType="centerInside"
             android:padding="10dp"
             android:src="@android:drawable/ic_menu_sort_by_size"
             android:background="?attr/selectableItemBackgroundBorderless"
@@ -41,9 +44,18 @@
             android:textSize="17sp"
             android:textStyle="bold" />
 
-        <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/ivHomeNotifications"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:scaleType="centerInside"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/home_notifications_desc"
+            android:focusable="true"
+            android:padding="11dp"
             android:src="@android:drawable/ic_popup_reminder"
             app:tint="@color/white" />
 
@@ -67,7 +79,7 @@
             <!-- Search Bar -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="56dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="12dp"
@@ -80,18 +92,36 @@
                     android:src="@android:drawable/ic_menu_search" />
 
                 <EditText
+                    android:id="@+id/etHomeSearch"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:hint="Search location or station..."
-                    android:textSize="13sp"
                     android:background="@android:color/transparent"
-                    android:singleLine="true" />
+                    android:hint="@string/home_search_station_hint"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:textSize="13sp"
+                    android:textColor="@color/ev_text_primary"
+                    android:textColorHint="@color/ev_text_secondary"/>
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@android:drawable/ic_menu_preferences" />
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/ivHomeSearchAction"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:scaleType="centerInside"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/home_filter_desc"
+                    android:focusable="true"
+                    android:padding="13dp"
+                    android:src="@android:drawable/ic_menu_preferences"
+                    app:tint="@color/ev_text_secondary" />
 
             </LinearLayout>
 
@@ -168,7 +198,8 @@
                         android:text="Nearby\nStations"
                         android:gravity="center"
                         android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/black"/>
 
                 </LinearLayout>
 
@@ -201,7 +232,8 @@
                         android:text="My\nBookings"
                         android:gravity="center"
                         android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/black"/>
 
                 </LinearLayout>
 
@@ -231,27 +263,32 @@
                         android:text="Payment\nHistory"
                         android:gravity="center"
                         android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/black"/>
 
                 </LinearLayout>
 
 
                 <!-- Favourite -->
                 <LinearLayout
+                    android:id="@+id/layoutFavourites"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:gravity="center"
-                        android:text="★"
-                        android:textSize="25sp"
-                        android:textColor="#FFFFFF"
-                        android:background="@drawable/circle_orange" />
+                        android:background="@drawable/circle_orange"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_favourite"
+                        android:contentDescription="Favourites"
+                        app:tint="@color/white" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -259,7 +296,8 @@
                         android:text="Favourites"
                         android:gravity="center"
                         android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/ev_text_primary" />
 
                 </LinearLayout>
 

@@ -2,7 +2,10 @@ package com.example.ev_station.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -36,15 +39,19 @@ public class HomeActivity extends AppCompatActivity {
     // Dashboard views.
     private TextView tvUserGreeting;
     private ImageView ivMenu;
+    private ImageView ivHomeNotifications;
+    private EditText etHomeSearch;
+    private ImageView ivHomeSearchAction;
 
     // Charging station navigation views.
     private TextView tvViewAllStations;
     private LinearLayout layoutBrowseStations;
     private LinearLayout layoutNearbyStations;
 
-    // Booking and payment history navigation views.
+    // Booking, payment history, and favourites navigation views.
     private LinearLayout layoutMyBookings;
     private LinearLayout layoutPaymentHistory;
+    private LinearLayout layoutFavourites;
 
     private BottomNavigationHelper bottomNavigationHelper;
 
@@ -94,6 +101,15 @@ public class HomeActivity extends AppCompatActivity {
         ivMenu =
                 findViewById(R.id.ivMenu);
 
+        ivHomeNotifications =
+                findViewById(R.id.ivHomeNotifications);
+
+        etHomeSearch =
+                findViewById(R.id.etHomeSearch);
+
+        ivHomeSearchAction =
+                findViewById(R.id.ivHomeSearchAction);
+
         tvViewAllStations =
                 findViewById(R.id.tvViewAllStations);
 
@@ -108,6 +124,9 @@ public class HomeActivity extends AppCompatActivity {
 
         layoutPaymentHistory =
                 findViewById(R.id.layoutPaymentHistory);
+
+        layoutFavourites =
+                findViewById(R.id.layoutFavourites);
     }
 
     /**
@@ -118,6 +137,26 @@ public class HomeActivity extends AppCompatActivity {
         ivMenu.setOnClickListener(
                 this::showHomeMenu
         );
+
+        ivHomeNotifications.setOnClickListener(
+                view -> openMyBookings()
+        );
+
+        ivHomeSearchAction.setOnClickListener(
+                view -> openStationSearch()
+        );
+
+        etHomeSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH
+                    || actionId == EditorInfo.IME_ACTION_DONE
+                    || (event != null
+                    && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                openStationSearch();
+                return true;
+            }
+            return false;
+        });
 
         tvViewAllStations.setOnClickListener(
                 view -> openStationList()
@@ -137,6 +176,10 @@ public class HomeActivity extends AppCompatActivity {
 
         layoutPaymentHistory.setOnClickListener(
                 view -> openPaymentHistory()
+        );
+
+        layoutFavourites.setOnClickListener(
+                view -> openFavourites()
         );
     }
     /**
@@ -246,6 +289,12 @@ public class HomeActivity extends AppCompatActivity {
 
         ivMenu.setEnabled(enabled);
 
+        ivHomeNotifications.setEnabled(enabled);
+
+        etHomeSearch.setEnabled(enabled);
+
+        ivHomeSearchAction.setEnabled(enabled);
+
         tvViewAllStations.setEnabled(enabled);
 
         layoutBrowseStations.setEnabled(enabled);
@@ -255,6 +304,8 @@ public class HomeActivity extends AppCompatActivity {
         layoutMyBookings.setEnabled(enabled);
 
         layoutPaymentHistory.setEnabled(enabled);
+
+        layoutFavourites.setEnabled(enabled);
 
         bottomNavigationHelper.setNavigationEnabled(enabled);
     }
@@ -370,6 +421,61 @@ public class HomeActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    private void openStationSearch() {
+
+        if (!isSessionValid
+                || isLoggingOut
+                || isOpeningDashboardScreen
+                || isFinishing()
+                || isDestroyed()) {
+
+            return;
+        }
+
+        isOpeningDashboardScreen = true;
+        setDashboardActionsEnabled(false);
+
+        String query = etHomeSearch.getText() == null
+                ? ""
+                : etHomeSearch.getText().toString().trim();
+
+        startActivity(StationListActivity.createSearchIntent(HomeActivity.this, query));
+    }
+
+    private void openFavourites() {
+
+        if (!isSessionValid
+                || isLoggingOut
+                || isOpeningDashboardScreen
+                || isFinishing()
+                || isDestroyed()) {
+
+            return;
+        }
+
+        isOpeningDashboardScreen = true;
+        setDashboardActionsEnabled(false);
+
+        startActivity(new Intent(HomeActivity.this, FavouritesActivity.class));
+    }
+
+    private void openProfile() {
+
+        if (!isSessionValid
+                || isLoggingOut
+                || isOpeningDashboardScreen
+                || isFinishing()
+                || isDestroyed()) {
+
+            return;
+        }
+
+        isOpeningDashboardScreen = true;
+        setDashboardActionsEnabled(false);
+
+        startActivity(new Intent(HomeActivity.this, ProfileActivity.class));
+    }
+
 
     /**
      * Display dashboard popup menu.
@@ -393,11 +499,18 @@ public class HomeActivity extends AppCompatActivity {
 
         popupMenu.setOnMenuItemClickListener(item -> {
 
-            if (item.getItemId()
-                    == R.id.action_logout) {
-
+            int itemId = item.getItemId();
+            if (itemId == R.id.action_profile) {
+                openProfile();
+                return true;
+            } else if (itemId == R.id.action_favourites) {
+                openFavourites();
+                return true;
+            } else if (itemId == R.id.action_wallet) {
+                openPaymentHistory();
+                return true;
+            } else if (itemId == R.id.action_logout) {
                 showLogoutConfirmation();
-
                 return true;
             }
 
