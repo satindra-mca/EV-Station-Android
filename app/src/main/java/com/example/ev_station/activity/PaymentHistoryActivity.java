@@ -17,6 +17,7 @@ import com.example.ev_station.adapter.PaymentHistoryAdapter;
 import com.example.ev_station.model.response.BookingHistoryResponse;
 import com.example.ev_station.repository.BookingRepository;
 import com.example.ev_station.session.SessionManager;
+import com.example.ev_station.utils.BottomNavigationHelper;
 import com.example.ev_station.utils.PaymentHistoryCalculator;
 import com.example.ev_station.utils.SessionNavigator;
 import com.google.android.material.button.MaterialButton;
@@ -65,6 +66,7 @@ public class PaymentHistoryActivity extends AppCompatActivity {
     private PaymentHistoryAdapter paymentAdapter;
     private BookingRepository bookingRepository;
     private SessionManager sessionManager;
+    private BottomNavigationHelper bottomNavigationHelper;
 
     private Call<List<BookingHistoryResponse>> paymentCall;
 
@@ -85,6 +87,7 @@ public class PaymentHistoryActivity extends AppCompatActivity {
         bookingRepository = new BookingRepository(this);
 
         initializeViews();
+        bottomNavigationHelper = new BottomNavigationHelper(this, BottomNavigationHelper.Tab.WALLET);
         setupRecyclerView();
         setupListeners();
 
@@ -95,11 +98,18 @@ public class PaymentHistoryActivity extends AppCompatActivity {
     protected void onResume() {
 
         super.onResume();
+        bottomNavigationHelper.onResume();
 
         if (!requestInProgress && !navigatingToLogin) {
 
             validateSessionAndLoadPayments();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        bottomNavigationHelper.setNavigationEnabled(false);
+        super.onPause();
     }
 
     /**
@@ -244,6 +254,7 @@ public class PaymentHistoryActivity extends AppCompatActivity {
                     return;
                 }
 
+                bottomNavigationHelper.setNavigationEnabled(true);
                 fetchPayments();
             });
         });
@@ -625,6 +636,7 @@ public class PaymentHistoryActivity extends AppCompatActivity {
         }
 
         navigatingToLogin = true;
+        bottomNavigationHelper.setNavigationEnabled(false);
 
         cancelPaymentRequest();
 

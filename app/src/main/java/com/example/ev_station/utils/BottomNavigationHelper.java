@@ -11,8 +11,10 @@ import androidx.core.content.ContextCompat;
 
 import com.example.ev_station.R;
 import com.example.ev_station.activity.HomeActivity;
-import com.example.ev_station.activity.StationListActivity;
 import com.example.ev_station.activity.MyBookingsActivity;
+import com.example.ev_station.activity.PaymentHistoryActivity;
+import com.example.ev_station.activity.ProfileActivity;
+import com.example.ev_station.activity.StationListActivity;
 
 /**
  * Manages shared bottom navigation across user dashboard screens.
@@ -76,6 +78,14 @@ public final class BottomNavigationHelper {
 
         navBookings.setOnClickListener(
                 view -> navigateTo(Tab.BOOKINGS)
+        );
+
+        navWallet.setOnClickListener(
+                view -> navigateTo(Tab.WALLET)
+        );
+
+        navProfile.setOnClickListener(
+                view -> navigateTo(Tab.PROFILE)
         );
     }
 
@@ -169,9 +179,13 @@ public final class BottomNavigationHelper {
                 enabled && activeTab != Tab.BOOKINGS
         );
 
-        // Reserved for future module integration.
-        navWallet.setEnabled(false);
-        navProfile.setEnabled(false);
+        navWallet.setEnabled(
+                enabled && activeTab != Tab.WALLET
+        );
+
+        navProfile.setEnabled(
+                enabled && activeTab != Tab.PROFILE
+        );
     }
 
     /**
@@ -202,6 +216,14 @@ public final class BottomNavigationHelper {
 
             case BOOKINGS:
                 destinationClass = MyBookingsActivity.class;
+                break;
+
+            case WALLET:
+                destinationClass = PaymentHistoryActivity.class;
+                break;
+
+            case PROFILE:
+                destinationClass = ProfileActivity.class;
                 break;
 
             default:

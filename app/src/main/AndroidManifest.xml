@@ -136,6 +136,11 @@
             android:name=".activity.FavouritesActivity"
             android:exported="false" />
 
+        <!-- Profile Activity -->
+        <activity
+            android:name=".activity.ProfileActivity"
+            android:exported="false" />
+
         <!-- Booking Details Activity -->
         <activity
             android:name=".activity.BookingDetailsActivity"
