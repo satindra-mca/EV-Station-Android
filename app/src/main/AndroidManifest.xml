@@ -131,6 +131,11 @@
             android:name=".activity.PaymentHistoryActivity"
             android:exported="false" />
 
+        <!-- Favourites Activity -->
+        <activity
+            android:name=".activity.FavouritesActivity"
+            android:exported="false" />
+
         <!-- Booking Details Activity -->
         <activity
             android:name=".activity.BookingDetailsActivity"

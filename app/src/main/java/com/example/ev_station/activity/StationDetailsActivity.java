@@ -4,11 +4,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -16,8 +18,10 @@ import com.example.ev_station.R;
 import com.example.ev_station.adapter.ChargerAdapter;
 import com.example.ev_station.model.response.ChargerResponse;
 import com.example.ev_station.model.response.ChargingStationResponse;
+import com.example.ev_station.model.response.FavouriteStatusResponse;
 import com.example.ev_station.repository.ChargerRepository;
 import com.example.ev_station.repository.StationRepository;
+import com.example.ev_station.repository.UserRepository;
 import com.example.ev_station.session.SessionManager;
 import com.example.ev_station.utils.SessionNavigator;
 
@@ -49,6 +53,8 @@ public class StationDetailsActivity extends AppCompatActivity {
     private View layoutDetailsError;
     private View btnDetailsRetry;
 
+    private ImageView ivDetailsFavourite;
+
     private TextView tvDetailsStationName;
     private TextView tvDetailsLocation;
     private TextView tvDetailsCategory;
@@ -62,10 +68,14 @@ public class StationDetailsActivity extends AppCompatActivity {
 
     private StationRepository stationRepository;
     private ChargerRepository chargerRepository;
+    private UserRepository userRepository;
     private SessionManager sessionManager;
 
     private Call<ChargingStationResponse> stationCall;
     private Call<List<ChargerResponse>> chargerCall;
+    private Call<FavouriteStatusResponse> favouriteStatusCall;
+    private Call<ChargingStationResponse> addFavouriteCall;
+    private Call<Void> removeFavouriteCall;
 
     private final ExecutorService sessionExecutor =
             Executors.newSingleThreadExecutor();
@@ -73,6 +83,8 @@ public class StationDetailsActivity extends AppCompatActivity {
     private boolean requestInProgress = false;
     private boolean detailsLoaded = false;
     private boolean navigatingToLogin = false;
+    private boolean isFavourite = false;
+    private boolean favouriteToggleInProgress = false;
 
     /**
      * Creates an intent containing only the selected station ID.
@@ -109,6 +121,7 @@ public class StationDetailsActivity extends AppCompatActivity {
         sessionManager = new SessionManager(this);
         stationRepository = new StationRepository(this);
         chargerRepository = new ChargerRepository(this);
+        userRepository = new UserRepository(this);
 
         setupRecyclerView();
         setupListeners();
@@ -156,6 +169,9 @@ public class StationDetailsActivity extends AppCompatActivity {
         btnDetailsRetry =
                 findViewById(R.id.btnDetailsRetry);
 
+        ivDetailsFavourite =
+                findViewById(R.id.ivDetailsFavourite);
+
         tvDetailsStationName =
                 findViewById(R.id.tvDetailsStationName);
 
@@ -198,6 +214,8 @@ public class StationDetailsActivity extends AppCompatActivity {
 
         findViewById(R.id.ivDetailsBack)
                 .setOnClickListener(view -> finish());
+
+        ivDetailsFavourite.setOnClickListener(view -> toggleFavourite());
 
         btnDetailsRetry.setOnClickListener(view -> {
 
@@ -334,6 +352,8 @@ public class StationDetailsActivity extends AppCompatActivity {
                         }
 
                         bindStationDetails(station);
+
+                        fetchFavouriteStatus();
 
                         fetchChargers();
                     }
@@ -642,6 +662,7 @@ public class StationDetailsActivity extends AppCompatActivity {
         layoutDetailsLoading.setVisibility(View.VISIBLE);
         layoutDetailsContent.setVisibility(View.GONE);
         layoutDetailsError.setVisibility(View.GONE);
+        ivDetailsFavourite.setVisibility(View.GONE);
     }
 
     private void showContent() {
@@ -649,6 +670,8 @@ public class StationDetailsActivity extends AppCompatActivity {
         layoutDetailsLoading.setVisibility(View.GONE);
         layoutDetailsError.setVisibility(View.GONE);
         layoutDetailsContent.setVisibility(View.VISIBLE);
+        ivDetailsFavourite.setVisibility(View.VISIBLE);
+        updateFavouriteIcon();
 
         boolean empty =
                 chargerAdapter.getItemCount() == 0;
@@ -675,6 +698,7 @@ public class StationDetailsActivity extends AppCompatActivity {
         layoutDetailsLoading.setVisibility(View.GONE);
         layoutDetailsContent.setVisibility(View.GONE);
         layoutDetailsError.setVisibility(View.VISIBLE);
+        ivDetailsFavourite.setVisibility(View.GONE);
 
         tvDetailsError.setText(messageResId);
 
@@ -744,6 +768,133 @@ public class StationDetailsActivity extends AppCompatActivity {
                 && !navigatingToLogin;
     }
 
+    private void fetchFavouriteStatus() {
+        if (!isActivityAvailable() || stationId <= 0) {
+            return;
+        }
+        if (favouriteStatusCall != null) {
+            favouriteStatusCall.cancel();
+        }
+        favouriteStatusCall = userRepository.getFavouriteStatus(stationId);
+        favouriteStatusCall.enqueue(new Callback<FavouriteStatusResponse>() {
+            @Override
+            public void onResponse(
+                    @NonNull Call<FavouriteStatusResponse> call,
+                    @NonNull Response<FavouriteStatusResponse> response) {
+                if (!isActivityAvailable() || call.isCanceled() || call != favouriteStatusCall) {
+                    return;
+                }
+                favouriteStatusCall = null;
+                if (response.isSuccessful() && response.body() != null) {
+                    isFavourite = response.body().isFavourite();
+                    updateFavouriteIcon();
+                } else if (response.code() == 401) {
+                    handleUnauthorized();
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<FavouriteStatusResponse> call, @NonNull Throwable throwable) {
+                if (!isActivityAvailable() || call.isCanceled() || call != favouriteStatusCall) {
+                    return;
+                }
+                favouriteStatusCall = null;
+            }
+        });
+    }
+
+    private void toggleFavourite() {
+        if (!isActivityAvailable() || !detailsLoaded || favouriteToggleInProgress || stationId <= 0) {
+            return;
+        }
+        favouriteToggleInProgress = true;
+        ivDetailsFavourite.setEnabled(false);
+
+        if (isFavourite) {
+            removeFavouriteCall = userRepository.removeFavourite(stationId);
+            removeFavouriteCall.enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(@NonNull Call<Void> call, @NonNull Response<Void> response) {
+                    if (!isActivityAvailable() || call.isCanceled() || call != removeFavouriteCall) {
+                        return;
+                    }
+                    removeFavouriteCall = null;
+                    favouriteToggleInProgress = false;
+                    ivDetailsFavourite.setEnabled(true);
+
+                    if (response.isSuccessful()) {
+                        isFavourite = false;
+                        updateFavouriteIcon();
+                        Toast.makeText(StationDetailsActivity.this, R.string.favourite_removed_toast, Toast.LENGTH_SHORT).show();
+                    } else if (response.code() == 401) {
+                        handleUnauthorized();
+                    } else {
+                        Toast.makeText(StationDetailsActivity.this, R.string.favourite_toggle_error, Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<Void> call, @NonNull Throwable throwable) {
+                    if (!isActivityAvailable() || call.isCanceled() || call != removeFavouriteCall) {
+                        return;
+                    }
+                    removeFavouriteCall = null;
+                    favouriteToggleInProgress = false;
+                    ivDetailsFavourite.setEnabled(true);
+                    Toast.makeText(StationDetailsActivity.this, R.string.favourite_toggle_error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        } else {
+            addFavouriteCall = userRepository.addFavourite(stationId);
+            addFavouriteCall.enqueue(new Callback<ChargingStationResponse>() {
+                @Override
+                public void onResponse(
+                        @NonNull Call<ChargingStationResponse> call,
+                        @NonNull Response<ChargingStationResponse> response) {
+                    if (!isActivityAvailable() || call.isCanceled() || call != addFavouriteCall) {
+                        return;
+                    }
+                    addFavouriteCall = null;
+                    favouriteToggleInProgress = false;
+                    ivDetailsFavourite.setEnabled(true);
+
+                    if (response.isSuccessful()) {
+                        isFavourite = true;
+                        updateFavouriteIcon();
+                        Toast.makeText(StationDetailsActivity.this, R.string.favourite_added_toast, Toast.LENGTH_SHORT).show();
+                    } else if (response.code() == 401) {
+                        handleUnauthorized();
+                    } else {
+                        Toast.makeText(StationDetailsActivity.this, R.string.favourite_toggle_error, Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ChargingStationResponse> call, @NonNull Throwable throwable) {
+                    if (!isActivityAvailable() || call.isCanceled() || call != addFavouriteCall) {
+                        return;
+                    }
+                    addFavouriteCall = null;
+                    favouriteToggleInProgress = false;
+                    ivDetailsFavourite.setEnabled(true);
+                    Toast.makeText(StationDetailsActivity.this, R.string.favourite_toggle_error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+    }
+
+    private void updateFavouriteIcon() {
+        ivDetailsFavourite.setImageResource(isFavourite
+                ? R.drawable.ic_favorite_filled
+                : R.drawable.ic_favorite_border);
+        ivDetailsFavourite.setColorFilter(ContextCompat.getColor(
+                this,
+                isFavourite ? R.color.ev_accent : R.color.white));
+        ivDetailsFavourite.setContentDescription(getString(isFavourite
+                ? R.string.station_details_favourite_remove
+                : R.string.station_details_favourite_add));
+    }
+
     /**
      * Cancels active API requests.
      */
@@ -759,6 +910,24 @@ public class StationDetailsActivity extends AppCompatActivity {
 
             chargerCall.cancel();
             chargerCall = null;
+        }
+
+        if (favouriteStatusCall != null) {
+
+            favouriteStatusCall.cancel();
+            favouriteStatusCall = null;
+        }
+
+        if (addFavouriteCall != null) {
+
+            addFavouriteCall.cancel();
+            addFavouriteCall = null;
+        }
+
+        if (removeFavouriteCall != null) {
+
+            removeFavouriteCall.cancel();
+            removeFavouriteCall = null;
         }
     }
 

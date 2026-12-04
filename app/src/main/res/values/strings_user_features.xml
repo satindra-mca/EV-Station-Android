@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Home Search & Menu Additions -->
+    <string name="home_menu_profile">My Profile</string>
+    <string name="home_menu_favourites">Saved Favourites</string>
+    <string name="home_menu_wallet">Wallet &amp; Payments</string>
+    <string name="home_search_station_hint">Search stations, city or operator…</string>
+    <string name="home_search_clear">Clear search</string>
+    <string name="home_notifications_desc">Open bookings</string>
+    <string name="home_filter_desc">Search stations</string>
+    <string name="station_search_empty">No stations match \"%1$s\".</string>
+    <string name="station_search_count">%1$d stations match \"%2$s\"</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">Saved Stations</string>
+    <string name="favourites_back_desc">Back from favourites</string>
+    <string name="favourites_loading">Loading saved stations…</string>
+    <string name="favourites_empty">No saved stations yet. Tap the heart icon on any station to bookmark it.</string>
+    <string name="favourites_load_error">Unable to load saved stations. Please try again.</string>
+    <string name="favourites_invalid_response">Received an unexpected response for saved stations.</string>
+    <string name="favourites_count_single">1 saved station</string>
+    <string name="favourites_count_multiple">%1$d saved stations</string>
+    <string name="station_details_favourite_add">Save to favourites</string>
+    <string name="station_details_favourite_remove">Remove from favourites</string>
+    <string name="favourite_added_toast">Added to Favourites</string>
+    <string name="favourite_removed_toast">Removed from Favourites</string>
+    <string name="favourite_toggle_error">Unable to update favourite status. Please try again.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="profile_back_desc">Back from profile</string>
+    <string name="profile_loading">Loading your profile…</string>
+    <string name="profile_load_error">Unable to load your profile. Please try again.</string>
+    <string name="profile_account_section">Account Overview</string>
+    <string name="profile_role_label">Account Role</string>
+    <string name="profile_email_label">Registered Email</string>
+    <string name="profile_email_readonly_note">Email and account role are fixed and cannot be modified.</string>
+    <string name="profile_edit_section">Personal Details</string>
+    <string name="profile_name_label">Full Name</string>
+    <string name="profile_mobile_label">Mobile Number</string>
+    <string name="profile_save_button">Save Changes</string>
+    <string name="profile_saving_button">Saving…</string>
+    <string name="profile_name_required">Please enter your name (2–100 characters).</string>
+    <string name="profile_mobile_required">Please enter a valid 10-digit mobile number.</string>
+    <string name="profile_update_success">Profile updated successfully</string>
+    <string name="profile_update_error">Unable to update profile. Please try again.</string>
+    <string name="profile_logout_button">Logout</string>
+
+</resources>

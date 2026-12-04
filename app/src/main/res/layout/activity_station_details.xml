@@ -39,6 +39,19 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <ImageView
+            android:id="@+id/ivDetailsFavourite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/station_details_favourite_add"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/ic_favorite_border"
+            android:visibility="gone"
+            app:tint="@color/white" />
+
     </LinearLayout>
 
     <FrameLayout
