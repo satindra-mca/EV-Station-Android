@@ -20,6 +20,8 @@ public class ChargingStationResponse {
     private String source;
     private String googlePlaceId;
     private String status;
+    private Long ownerId;
+    private String ownerName;
 
     public Long getId() {
         return id;
@@ -67,5 +69,13 @@ public class ChargingStationResponse {
 
     public String getStatus() {
         return status;
+    }
+
+    public Long getOwnerId() {
+        return ownerId;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
     }
 }

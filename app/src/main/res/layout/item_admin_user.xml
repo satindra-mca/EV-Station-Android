@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@color/ev_surface"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/ev_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvAdminUserName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ev_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Satindra" />
+
+            <TextView
+                android:id="@+id/tvAdminUserRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/available_background"
+                android:paddingStart="10dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="3dp"
+                android:textColor="@color/ev_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="USER" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAdminUserEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/ev_text_primary"
+            android:textSize="14sp"
+            tools:text="user@example.com" />
+
+        <TextView
+            android:id="@+id/tvAdminUserMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/ev_text_secondary"
+            android:textSize="13sp"
+            tools:text="ID #4 • 9876543210" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeleteAdminUser"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/admin_delete"
+            android:textAllCaps="false"
+            android:textColor="@color/ev_error"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/ev_error" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

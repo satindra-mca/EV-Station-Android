@@ -62,6 +62,36 @@
             android:name=".activity.OwnerBookingsActivity"
             android:exported="false" />
 
+        <!-- Admin Dashboard Activity -->
+        <activity
+            android:name=".activity.AdminDashboardActivity"
+            android:exported="false" />
+
+        <!-- Admin User Management -->
+        <activity
+            android:name=".activity.AdminUsersActivity"
+            android:exported="false" />
+
+        <!-- Admin Owner Management -->
+        <activity
+            android:name=".activity.AdminOwnersActivity"
+            android:exported="false" />
+
+        <!-- Admin Station Management -->
+        <activity
+            android:name=".activity.AdminStationsActivity"
+            android:exported="false" />
+
+        <!-- Admin Charger Management -->
+        <activity
+            android:name=".activity.AdminChargersActivity"
+            android:exported="false" />
+
+        <!-- Admin Connector Management -->
+        <activity
+            android:name=".activity.AdminConnectorsActivity"
+            android:exported="false" />
+
         <!-- Station List Activity -->
         <activity
             android:name=".activity.StationListActivity"

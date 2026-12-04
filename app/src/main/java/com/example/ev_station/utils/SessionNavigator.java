@@ -3,6 +3,7 @@ package com.example.ev_station.utils;
 import android.app.Activity;
 import android.content.Intent;
 
+import com.example.ev_station.activity.AdminDashboardActivity;
 import com.example.ev_station.activity.HomeActivity;
 import com.example.ev_station.activity.LoginActivity;
 import com.example.ev_station.activity.OwnerDashboardActivity;
@@ -22,7 +23,9 @@ public final class SessionNavigator {
      * Checks whether a dashboard is implemented for the given role.
      */
     public static boolean isDashboardAvailable(String role) {
-        return "USER".equals(role) || "OWNER".equals(role);
+        return "USER".equals(role)
+                || "OWNER".equals(role)
+                || "ADMIN".equals(role);
     }
 
     /**
@@ -55,9 +58,16 @@ public final class SessionNavigator {
             return true;
         }
 
-        /*
-         * ADMIN dashboard will be integrated in its module.
-         */
+        if ("ADMIN".equals(role)) {
+
+            navigateAndClearTask(
+                    activity,
+                    AdminDashboardActivity.class
+            );
+
+            return true;
+        }
+
         return false;
     }
 

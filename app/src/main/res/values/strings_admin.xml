@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Admin Dashboard Header & Menu -->
+    <string name="admin_dashboard_title">Admin Dashboard</string>
+    <string name="admin_greeting">Hello, %1$s</string>
+    <string name="admin_default_greeting">Hello, Administrator</string>
+    <string name="admin_role_badge">SYSTEM ADMIN</string>
+    <string name="admin_menu">Open admin menu</string>
+    <string name="admin_refresh">Refresh</string>
+
+    <!-- Statistics -->
+    <string name="admin_stats_section">System Overview</string>
+    <string name="admin_stat_placeholder">—</string>
+    <string name="admin_stat_accounts">Total Accounts</string>
+    <string name="admin_stat_users">EV Users</string>
+    <string name="admin_stat_owners">Station Owners</string>
+    <string name="admin_stat_admins">Admins</string>
+    <string name="admin_stat_stations">Total Stations</string>
+    <string name="admin_stat_assigned_stations">Assigned Stations</string>
+    <string name="admin_stat_chargers">Total Chargers</string>
+    <string name="admin_stat_connectors">Total Connectors</string>
+    <string name="admin_stat_total_bookings">Total Bookings</string>
+    <string name="admin_stat_today_bookings">Today\'s Bookings</string>
+
+    <!-- Management Actions -->
+    <string name="admin_management_section">Administration</string>
+    <string name="admin_manage_users_title">User Management</string>
+    <string name="admin_manage_users_subtitle">View, create, and safely remove EV user accounts</string>
+    <string name="admin_manage_owners_title">Owner Management</string>
+    <string name="admin_manage_owners_subtitle">Create owners and manage station assignments</string>
+    <string name="admin_manage_stations_title">Station Management</string>
+    <string name="admin_manage_stations_subtitle">Add, update, remove stations and assign owners</string>
+    <string name="admin_manage_chargers_title">Charger Management</string>
+    <string name="admin_manage_chargers_subtitle">Manage station chargers and dynamic pricing</string>
+    <string name="admin_manage_connectors_title">Connector Management</string>
+    <string name="admin_manage_connectors_subtitle">Configure connectors, capacity and status</string>
+    <string name="admin_module_pending">Pending integration</string>
+
+    <!-- States & Errors -->
+    <string name="admin_loading_dashboard">Loading system statistics…</string>
+    <string name="admin_empty_title">No Statistics Available</string>
+    <string name="admin_empty_message">No dashboard statistics were returned by the server.</string>
+    <string name="admin_load_error_title">Unable to Load Dashboard</string>
+    <string name="admin_access_denied_title">Access Denied</string>
+    <string name="admin_access_denied_message">Your account does not have administrator permissions.</string>
+    <string name="admin_unauthorized">Authentication failed. Please retry or sign in again.</string>
+    <string name="admin_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="admin_back_desc">Back to admin dashboard</string>
+    <string name="admin_save">Save</string>
+    <string name="admin_cancel">Cancel</string>
+    <string name="admin_edit">Edit</string>
+    <string name="admin_delete">Delete</string>
+
+    <!-- User Management -->
+    <string name="admin_users_title">User Management</string>
+    <string name="admin_users_add">Create User</string>
+    <string name="admin_users_count">%1$d users</string>
+    <string name="admin_users_filter_hint">Filter by Role</string>
+    <string name="admin_users_filter_all">ALL</string>
+    <string name="admin_users_loading">Loading users…</string>
+    <string name="admin_users_empty">No users found for the selected filter.</string>
+    <string name="admin_users_load_error">Unable to load users.</string>
+    <string name="admin_user_id_role">ID #%1$d • %2$s</string>
+    <string name="admin_user_created">User created successfully.</string>
+    <string name="admin_user_deleted">User deleted successfully.</string>
+    <string name="admin_user_delete_title">Delete User?</string>
+    <string name="admin_user_delete_message">Are you sure you want to delete \"%1$s\" (%2$s)?</string>
+    <string name="admin_user_protected">Protected</string>
+
+    <!-- Owner Management -->
+    <string name="admin_owners_title">Owner Management</string>
+    <string name="admin_owners_add">Create Owner</string>
+    <string name="admin_owners_count">%1$d owners</string>
+    <string name="admin_owners_loading">Loading station owners…</string>
+    <string name="admin_owners_empty">No station owners found. Tap Create Owner to add one.</string>
+    <string name="admin_owners_load_error">Unable to load station owners.</string>
+    <string name="admin_owner_assigned_station">Assigned: %1$s (#%2$d)</string>
+    <string name="admin_owner_unassigned">No station assigned</string>
+    <string name="admin_owner_assign_btn">Assign Station</string>
+    <string name="admin_owner_unassign_btn">Unassign Station</string>
+    <string name="admin_owner_created">Owner created successfully.</string>
+    <string name="admin_owner_assigned_success">Station assigned to owner successfully.</string>
+    <string name="admin_owner_unassigned_success">Station unassigned from owner successfully.</string>
+    <string name="admin_owner_unassign_title">Unassign Station?</string>
+    <string name="admin_owner_unassign_message">Remove station assignment from \"%1$s\"?</string>
+    <string name="admin_owner_assign_title">Assign Station to %1$s</string>
+    <string name="admin_owner_select_station_hint">Select Unassigned Station</string>
+    <string name="admin_owner_no_free_stations">No unassigned stations available.</string>
+    <string name="admin_owner_station_required">Please select a station</string>
+
+    <!-- Station Management -->
+    <string name="admin_stations_title">Station Management</string>
+    <string name="admin_stations_add">Add Station</string>
+    <string name="admin_stations_count">%1$d stations</string>
+    <string name="admin_stations_search_hint">Search by name, city, district or address…</string>
+    <string name="admin_stations_loading">Loading charging stations…</string>
+    <string name="admin_stations_empty">No charging stations match your search.</string>
+    <string name="admin_stations_load_error">Unable to load charging stations.</string>
+    <string name="admin_station_owner_assigned">Owner: %1$s</string>
+    <string name="admin_station_owner_unassigned">Owner: Unassigned</string>
+    <string name="admin_station_chargers_btn">Chargers</string>
+    <string name="admin_station_add_title">Add Station</string>
+    <string name="admin_station_edit_title">Edit Station</string>
+    <string name="admin_station_name_hint">Station / CPO Name</string>
+    <string name="admin_station_ownership_hint">Ownership (Private / Government)</string>
+    <string name="admin_station_state_hint">State</string>
+    <string name="admin_station_district_hint">District</string>
+    <string name="admin_station_city_hint">City / Village</string>
+    <string name="admin_station_location_hint">Address / Location</string>
+    <string name="admin_station_lat_hint">Latitude (optional, -90 to 90)</string>
+    <string name="admin_station_lng_hint">Longitude (optional, -180 to 180)</string>
+    <string name="admin_station_status_hint">Status</string>
+    <string name="admin_station_field_required">This field is required</string>
+    <string name="admin_station_coords_pair_error">Provide both latitude and longitude, or leave both blank</string>
+    <string name="admin_station_coords_invalid">Enter valid numeric coordinates within range</string>
+    <string name="admin_station_created">Station added successfully.</string>
+    <string name="admin_station_updated">Station updated successfully.</string>
+    <string name="admin_station_deleted">Station deleted successfully.</string>
+    <string name="admin_station_delete_title">Delete Station?</string>
+    <string name="admin_station_delete_message">Delete station \"%1$s\"? Stations with assigned owners, chargers, or bookings cannot be deleted.</string>
+
+    <!-- Admin Charger & Connector Management -->
+    <string name="admin_chargers_title">Charger Management</string>
+    <string name="admin_chargers_select_station">Select Charging Station</string>
+    <string name="admin_chargers_connectors_btn">Connectors</string>
+    <string name="admin_chargers_empty_station">Select a charging station to manage its chargers.</string>
+    <string name="admin_charger_type_invalid">Select a valid charger type from the list</string>
+    <string name="admin_connectors_title">Connector Management</string>
+    <string name="admin_connectors_select_charger">Select Charger</string>
+    <string name="admin_connectors_empty_charger">Select a charger to manage its connectors.</string>
+
+</resources>

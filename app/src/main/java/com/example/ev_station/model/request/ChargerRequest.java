@@ -12,6 +12,7 @@ public class ChargerRequest {
     private final String chargerRating;
     private final String connectorRating;
     private final Integer noOfConnector;
+    private final Long chargingStationId;
 
     public ChargerRequest(
             String chargerType,
@@ -19,10 +20,21 @@ public class ChargerRequest {
             String connectorRating,
             Integer noOfConnector
     ) {
+        this(chargerType, chargerRating, connectorRating, noOfConnector, null);
+    }
+
+    public ChargerRequest(
+            String chargerType,
+            String chargerRating,
+            String connectorRating,
+            Integer noOfConnector,
+            Long chargingStationId
+    ) {
         this.chargerType = chargerType;
         this.chargerRating = chargerRating;
         this.connectorRating = connectorRating;
         this.noOfConnector = noOfConnector;
+        this.chargingStationId = chargingStationId;
     }
 
     public String getChargerType() {
@@ -39,5 +51,9 @@ public class ChargerRequest {
 
     public Integer getNoOfConnector() {
         return noOfConnector;
+    }
+
+    public Long getChargingStationId() {
+        return chargingStationId;
     }
 }
